@@ -16,7 +16,21 @@ nav{position:sticky;top:0;z-index:5;background:rgba(58,24,40,.96);display:flex;j
 nav a{color:#fff;text-decoration:none;font:12px Arial,sans-serif;padding:8px 10px}
 section{padding:65px 20px;max-width:1000px;margin:auto}h2{text-align:center;font-size:34px;font-weight:400;color:var(--wine);margin:0 0 12px}.intro{text-align:center;color:var(--muted);line-height:1.7;max-width:650px;margin:0 auto 30px}
 .counter{background:#f2e2e5;text-align:center;padding:34px 18px;border-radius:22px}.counter strong{display:block;font-size:48px;color:var(--wine);font-weight:400}.counter span{color:var(--muted);font:13px Arial,sans-serif}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.tile{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px #4b20300d}.photo{height:220px;background:linear-gradient(135deg,#e8cbd2,#b77d91);display:grid;place-items:center;color:#fff;text-align:center;padding:18px;font:14px Arial,sans-serif}.tile p{padding:0 16px 12px;color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.tile{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px #4b20300d}
+.photo{height:220px;background:linear-gradient(135deg,#e8cbd2,#b77d91);display:grid;place-items:center;color:#fff;text-align:center;padding:18px;font:14px Arial,sans-serif}
+.tile p{padding:0 16px 12px;color:var(--muted);line-height:1.5}
+#fotos .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#fotos .memory{margin:0;background:#fff;padding:10px 10px 15px;border-radius:5px;box-shadow:0 9px 24px #4b203014;transform:rotate(var(--tilt));transition:transform .25s,box-shadow .25s;cursor:pointer}
+#fotos .memory:hover{transform:rotate(0) translateY(-5px);box-shadow:0 14px 30px #4b203028}
+#fotos .memory img{display:block;width:100%;height:260px;object-fit:cover;border-radius:3px}
+#fotos .memory figcaption{text-align:center;color:var(--wine);font-size:15px;padding:12px 5px 0}
+#fotos .gallery-note{font:12px Arial,sans-serif;color:var(--muted);text-align:center;margin-top:20px}
+.lightbox{position:fixed;inset:0;background:rgba(25,10,18,.94);z-index:20;display:none;align-items:center;justify-content:center;padding:22px}
+.lightbox.open{display:flex}.lightbox img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:8px}
+.lightbox button{position:absolute;top:18px;right:18px;background:#fff;border:0}
+@media(max-width:650px){#fotos .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#fotos .memory img{height:210px}}
+@media(max-width:380px){#fotos .gallery{grid-template-columns:1fr}#fotos .memory img{height:280px}}
 .story{max-width:680px;margin:auto;border-left:2px solid var(--rose);padding-left:24px}.story article{margin:0 0 25px}.story h3{font-weight:400;color:var(--wine);margin-bottom:6px}.story p{line-height:1.7;color:var(--muted);margin-top:0}
 .letter{background:#fff;border:1px solid #f0dce2;border-radius:20px;padding:25px;line-height:1.8;max-width:700px;margin:auto;box-shadow:0 8px 28px #4b20300d}
 .surprise{text-align:center;background:var(--wine);color:#fff;border-radius:22px;padding:35px 20px}.surprise h2{color:#fff}.hidden{display:none;margin-top:22px;color:#f7dce4;font-size:20px;line-height:1.6}
@@ -48,12 +62,24 @@ footer{text-align:center;background:#2c1420;color:#f5dce4;padding:32px 15px;font
 <div class="counter"><strong id="days">♥</strong><span id="counterLabel">Pronto pondremos aquí nuestra fecha especial.</span></div>
 </section>
 <section id="fotos">
-<h2>Nuestra galería</h2><p class="intro">Estos espacios esperan sus fotografías favoritas. Luego cambiaremos cada recuadro por sus propias fotos.</p>
-<div class="grid">
-<div class="tile"><div class="photo">📷<br>Primera foto juntos</div><p>Un recuerdo para guardar siempre.</p></div>
-<div class="tile"><div class="photo">🌷<br>Un día especial</div><p>De esos momentos que dan felicidad.</p></div>
-<div class="tile"><div class="photo">✨<br>Nuestra aventura</div><p>Una historia hecha de pequeños instantes.</p></div>
+<h2>Nuestros recuerdos</h2>
+<p class="intro">Cada fotografía guarda un pedacito de nuestra historia. Toca cualquiera para verla más grande. ❤️</p>
+<div class="gallery">
+<figure class="memory" style="--tilt:-1.1deg" tabindex="0" role="button" aria-label="Ampliar fotografía: Un momento cerquita" data-full="fotos/01-abrazados-en-la-ciudad.jpg"><img src="fotos/01-abrazados-en-la-ciudad.jpg" alt="Un momento cerquita" loading="lazy"><figcaption>Un momento cerquita</figcaption></figure>
+<figure class="memory" style="--tilt:0.8deg" tabindex="0" role="button" aria-label="Ampliar fotografía: Hasta nuestras miradas se encuentran" data-full="fotos/02-miradas-juntitas.jpg"><img src="fotos/02-miradas-juntitas.jpg" alt="Hasta nuestras miradas se encuentran" loading="lazy"><figcaption>Hasta nuestras miradas se encuentran</figcaption></figure>
+<figure class="memory" style="--tilt:-0.5deg" tabindex="0" role="button" aria-label="Ampliar fotografía: Un abrazo que lo dice todo" data-full="fotos/03-abrazo-en-el-espejo.jpg"><img src="fotos/03-abrazo-en-el-espejo.jpg" alt="Un abrazo que lo dice todo" loading="lazy"><figcaption>Un abrazo que lo dice todo</figcaption></figure>
+<figure class="memory" style="--tilt:1.0deg" tabindex="0" role="button" aria-label="Ampliar fotografía: Margarita y su osito" data-full="fotos/04-el-osito-de-margarita.jpg"><img src="fotos/04-el-osito-de-margarita.jpg" alt="Margarita y su osito" loading="lazy"><figcaption>Margarita y su osito</figcaption></figure>
+<figure class="memory" style="--tilt:-0.7deg" tabindex="0" role="button" aria-label="Ampliar fotografía: Una sonrisa para recordar" data-full="fotos/05-selfie-en-nuestro-paseo.jpg"><img src="fotos/05-selfie-en-nuestro-paseo.jpg" alt="Una sonrisa para recordar" loading="lazy"><figcaption>Una sonrisa para recordar</figcaption></figure>
+<figure class="memory" style="--tilt:0.6deg" tabindex="0" role="button" aria-label="Ampliar fotografía: Contigo, cualquier lugar" data-full="fotos/06-abrazados-frente-al-cielo.jpg"><img src="fotos/06-abrazados-frente-al-cielo.jpg" alt="Contigo, cualquier lugar" loading="lazy"><figcaption>Contigo, cualquier lugar</figcaption></figure>
+<figure class="memory" style="--tilt:-0.9deg" tabindex="0" role="button" aria-label="Ampliar fotografía: Otro recuerdo de nosotros" data-full="fotos/07-un-recuerdo-juntos.jpg"><img src="fotos/07-un-recuerdo-juntos.jpg" alt="Otro recuerdo de nosotros" loading="lazy"><figcaption>Otro recuerdo de nosotros</figcaption></figure>
+<figure class="memory" style="--tilt:0.4deg" tabindex="0" role="button" aria-label="Ampliar fotografía: Siempre de la mano" data-full="fotos/08-nuestras-manos.jpg"><img src="fotos/08-nuestras-manos.jpg" alt="Siempre de la mano" loading="lazy"><figcaption>Siempre de la mano</figcaption></figure>
+<figure class="memory" style="--tilt:-0.6deg" tabindex="0" role="button" aria-label="Ampliar fotografía: Una cita con nuestros personajes favoritos" data-full="fotos/09-nuestra-cita-dragon-ball.jpg"><img src="fotos/09-nuestra-cita-dragon-ball.jpg" alt="Una cita con nuestros personajes favoritos" loading="lazy"><figcaption>Una cita con nuestros personajes favoritos</figcaption></figure>
+<figure class="memory" style="--tilt:0.9deg" tabindex="0" role="button" aria-label="Ampliar fotografía: Cerquita de ti" data-full="fotos/10-un-besito-en-la-foto.jpg"><img src="fotos/10-un-besito-en-la-foto.jpg" alt="Cerquita de ti" loading="lazy"><figcaption>Cerquita de ti</figcaption></figure>
+<figure class="memory" style="--tilt:-0.4deg" tabindex="0" role="button" aria-label="Ampliar fotografía: Nuestra aventura de Dragon Ball" data-full="fotos/11-dragon-ball-juntos.jpg"><img src="fotos/11-dragon-ball-juntos.jpg" alt="Nuestra aventura de Dragon Ball" loading="lazy"><figcaption>Nuestra aventura de Dragon Ball</figcaption></figure>
+<figure class="memory" style="--tilt:0.7deg" tabindex="0" role="button" aria-label="Ampliar fotografía: Compartiendo pequeños momentos" data-full="fotos/12-nuestra-salida.jpg"><img src="fotos/12-nuestra-salida.jpg" alt="Compartiendo pequeños momentos" loading="lazy"><figcaption>Compartiendo pequeños momentos</figcaption></figure>
+<figure class="memory" style="--tilt:-0.8deg" tabindex="0" role="button" aria-label="Ampliar fotografía: Una foto para guardar" data-full="fotos/13-una-foto-especial.jpg"><img src="fotos/13-una-foto-especial.jpg" alt="Una foto para guardar" loading="lazy"><figcaption>Una foto para guardar</figcaption></figure>
 </div>
+<p class="gallery-note">Angelo &amp; Margarita · Una colección de momentos nuestros</p>
 </section>
 <section id="videos">
 <h2>Nuestros videos</h2><p class="intro">Aquí añadiremos los enlaces de sus videos favoritos, por ejemplo desde YouTube o un video alojado públicamente.</p>
@@ -73,6 +99,10 @@ footer{text-align:center;background:#2c1420;color:#f5dce4;padding:32px 15px;font
 <section id="sorpresa">
 <div class="surprise"><h2>Una sorpresa para ti 💌</h2><p>Hay algo que quiero recordarte...</p><button id="reveal">Descubrir mensaje</button><div class="hidden" id="secret">Margarita, gracias por ser parte de mi historia. Lo más bonito todavía está por escribirse. ❤️</div></div>
 </section>
+<div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Fotografía ampliada">
+<button type="button" id="closeLightbox" aria-label="Cerrar fotografía">Cerrar ✕</button>
+<img id="lightboxImage" src="" alt="Recuerdo de Angelo y Margarita">
+</div>
 <footer>Hecho con cariño por Angelo, para Margarita. ❤️<br><small>Angelo &amp; Margarita · Nuestra historia</small></footer>
 <script>
 // Cuando tengas la fecha, cambia 2026-01-01 por la fecha real en formato AAAA-MM-DD.
@@ -83,6 +113,22 @@ if(startDate){
  document.getElementById("days").textContent=days;
  document.getElementById("counterLabel").textContent="días construyendo nuestra historia";
 }
+const lightbox=document.getElementById("lightbox");
+const lightboxImage=document.getElementById("lightboxImage");
+function openPhoto(card){
+  lightboxImage.src=card.dataset.full;
+  lightbox.classList.add("open");
+}
+document.querySelectorAll("#fotos .memory").forEach(card=>{
+  card.addEventListener("click",()=>openPhoto(card));
+  card.addEventListener("keydown",event=>{
+    if(event.key==="Enter" || event.key===" "){event.preventDefault();openPhoto(card);}
+  });
+});
+function closePhoto(){lightbox.classList.remove("open");lightboxImage.src="";}
+document.getElementById("closeLightbox").addEventListener("click",closePhoto);
+lightbox.addEventListener("click",event=>{if(event.target===lightbox)closePhoto();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closePhoto();});
 document.getElementById("reveal").addEventListener("click",()=>{
  document.getElementById("secret").classList.toggle("hidden");
 });
